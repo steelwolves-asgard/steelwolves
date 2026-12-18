@@ -149,7 +149,7 @@ a:focus-visible {
 
 .banner {
   position: relative;
-  width: min(100%, 820px); /* smaller than the original 1040px */
+  width: min(100%, 820px);
   max-height: clamp(260px, 52vh, 460px);
   margin: 0 auto;
   overflow: hidden;
@@ -505,81 +505,38 @@ footer p {
   font-size: 14px;
 }
 
-/* ----- Phones ----- */
-@media (max-width: 600px) {
-  .topbar {
-    padding: 10px 16px;
+/* ----- Medium screens / tablets ----- */
+@media (max-width: 1024px) {
+  .orgchart {
+    overflow-x: hidden;
+    padding: 16px 0;
   }
 
-  .brand {
-    gap: 10px;
-    font-size: 20px;
+  .orgchart > ul {
+    width: 100%;
+    min-width: 0;
+    zoom: 0.72;
   }
 
-  .brand img {
-    width: 36px;
-    height: 36px;
+  .orgchart li {
+    padding: 16px 4px 0 4px;
   }
 
-  .topbar nav {
-    gap: 14px;
-    font-size: 14px;
-    letter-spacing: 1.5px;
+  .node {
+    min-width: 118px;
+    padding: 7px 9px;
   }
 
-  .btn-small {
-    display: none;
+  .node strong {
+    font-size: 10px;
+    letter-spacing: 1px;
   }
 
-  .hero {
-    padding-bottom: 40px;
-  }
-
-  .tagline {
-    margin-top: -8px;
-    font-size: 15px;
-    letter-spacing: 2px;
-  }
-
-  .hero-actions {
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .section {
-    padding: 48px 16px;
-  }
-
-  .section-title {
-    gap: 12px;
-    font-size: 28px;
-  }
-
-  .gallery {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 20px;
-  }
-
-  .pack::before {
-    width: 300px;
-    height: 300px;
-    top: 10px;
-  }
-
-  .pack .inner {
-    padding: 48px 16px;
-  }
-
-  .cta {
-    padding: 56px 16px;
-  }
-
-  .cta h2 {
-    font-size: 30px;
+  .node span {
+    font-size: 11px;
   }
 }
-/* ----- Medium screens / tablets ----- */
+
 @media (max-width: 900px) {
   .topbar {
     padding: 10px 20px;
@@ -589,25 +546,3 @@ footer p {
   .pack .inner {
     padding: 56px 20px;
   }
-
-  .banner {
-    width: min(100%, 680px);
-  }
-}
-
-/* ----- Phones ----- */
-@media (max-width: 600px) {
-  .hero {
-    padding: 8px 12px 40px;
-  }
-
-  .banner {
-    width: 100%;
-    max-height: 240px;
-  }
-
-  .banner img,
-  .banner video {
-    max-height: 240px;
-  }
-}
