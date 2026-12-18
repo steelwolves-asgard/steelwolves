@@ -143,21 +143,25 @@ a:focus-visible {
 
 /* ----- Home banner ----- */
 .hero {
-  padding-bottom: 56px;
+  padding: 16px 20px 56px;
   text-align: center;
 }
 
 .banner {
   position: relative;
-  max-width: 1040px;
+  width: min(100%, 820px); /* smaller than the original 1040px */
+  max-height: clamp(260px, 52vh, 460px);
   margin: 0 auto;
+  overflow: hidden;
 }
 
 .banner img,
 .banner video {
   display: block;
   width: 100%;
+  max-height: clamp(260px, 52vh, 460px);
   height: auto;
+  object-fit: cover;
 }
 
 /* fades the banner edges into the black page */
@@ -175,8 +179,8 @@ a:focus-visible {
   margin: -12px 16px 20px;
   font-family: var(--heading-font);
   font-weight: 500;
-  font-size: 22px;
-  letter-spacing: 4px;
+  font-size: clamp(16px, 2.2vw, 22px);
+  letter-spacing: clamp(2px, 0.4vw, 4px);
   text-transform: uppercase;
   color: var(--silver);
 }
@@ -186,7 +190,7 @@ a:focus-visible {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 32px;
+  gap: clamp(16px, 3vw, 32px);
 }
 
 /* ----- Sections ----- */
@@ -573,5 +577,37 @@ footer p {
 
   .cta h2 {
     font-size: 30px;
+  }
+}
+/* ----- Medium screens / tablets ----- */
+@media (max-width: 900px) {
+  .topbar {
+    padding: 10px 20px;
+  }
+
+  .section,
+  .pack .inner {
+    padding: 56px 20px;
+  }
+
+  .banner {
+    width: min(100%, 680px);
+  }
+}
+
+/* ----- Phones ----- */
+@media (max-width: 600px) {
+  .hero {
+    padding: 8px 12px 40px;
+  }
+
+  .banner {
+    width: 100%;
+    max-height: 240px;
+  }
+
+  .banner img,
+  .banner video {
+    max-height: 240px;
   }
 }
