@@ -1,100 +1,88 @@
-/* ===== SteelWolves member greeting =====
-   Runs on every page. If a member is logged in, the "Member Login" button
-   in the top bar is replaced with "Welcome, {name}" and a Log out link. */
+(() => {
+  const cfg = window.STEELWOLVES_CONFIG || {};
+  const STORAGE_KEY = cfg.sessionKey || "steelwolves_member_session";
 
-(function () {
-  "use strict";
-
-  var KEY = "sw_member";
-  var cfg = window.STEELWOLVES || {};
-
-  function getMember() {
+  function getSession() {
     try {
-      var raw = localStorage.getItem(KEY);
+      const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
-      var m = JSON.parse(raw);
-      if (!m || typeof m.name !== "string" || !m.name ||
-          typeof m.expires !== "number" || m.expires < Date.now()) {
-        localStorage.removeItem(KEY);
-        return null;
-      }
-      return m;
-    } catch (e) {
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.username ? parsed : null;
+    } catch {
       return null;
     }
   }
 
-  function saveMember(name, id) {
-    var days = Number(cfg.SESSION_DAYS) || 7;
-    var member = {
-      name: String(name).slice(0, 40),
-      id: String(id || ""),
-      expires: Date.now() + days * 24 * 60 * 60 * 1000
-    };
-    try {
-      localStorage.setItem(KEY, JSON.stringify(member));
-      return true;
-    } catch (e) {
-      return false; // storage blocked (for example a private window)
+  function setSession(username) {
+    const clean = String(username || "").trim();
+    if (!clean) return null;
+    const session = { username: clean, loggedInAt: Date.now() };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+    renderHeader();
+    return session;
+  }
+
+  function clearSession() {
+    localStorage.removeItem(STORAGE_KEY);
+    renderHeader();
+  }
+
+  function renderMemberNav(session) {
+    const nav = document.querySelector(".topbar nav");
+    const slot = document.getElementById("member-slot");
+    if (!nav || !slot) return;
+
+    let calcLink = nav.querySelector("a.nav-calc");
+    if (session) {
+      if (!calcLink) {
+        calcLink = document.createElement("a");
+        calcLink.className = "navlink nav-calc";
+        calcLink.href = "calculator.html";
+        calcLink.textContent = "Calculator";
+        nav.insertBefore(calcLink, slot);
+      }
+    } else if (calcLink) {
+      calcLink.remove();
     }
   }
 
-  function logout() {
-    try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
-    render();
-  }
+  function renderHeader() {
+    const slot = document.getElementById("member-slot");
+    const session = getSession();
+    renderMemberNav(session);
 
-  function render() {
-    var slot = document.getElementById("member-slot");
     if (!slot) return;
-    var member = getMember();
-    slot.textContent = "";
-    // lets the stylesheet give the top bar a second row on phones when logged in
-    document.documentElement.classList.toggle("is-member", !!member);
 
-    if (!member) {
-      var link = document.createElement("a");
-      link.className = "btn btn-small member-btn";
-      link.href = "login.html";
-      var long = document.createElement("span");
-      long.className = "long";
-      long.textContent = "Member ";
-      link.appendChild(long);
-      link.appendChild(document.createTextNode("Login"));
-      slot.appendChild(link);
+    if (!session) {
+      slot.innerHTML = `<a class="btn btn-small member-btn" href="login.html"><span class="long">Member </span>Login</a>`;
       return;
     }
 
-    // textContent is used on purpose: a Discord name can never run as code.
-    var welcome = document.createElement("span");
-    welcome.className = "welcome";
-    welcome.title = member.name;
-    welcome.appendChild(document.createTextNode("Welcome, "));
-    var strong = document.createElement("strong");
-    strong.textContent = member.name;
-    welcome.appendChild(strong);
+    slot.innerHTML = `
+      <span class="member-welcome">Welcome, ${escapeHtml(session.username)}</span>
+      <button type="button" class="btn btn-small member-btn" id="member-logout">Log out</button>
+    `;
 
-    var out = document.createElement("button");
-    out.type = "button";
-    out.className = "logout";
-    out.textContent = "Log out";
-    out.addEventListener("click", logout);
-
-    slot.appendChild(welcome);
-    slot.appendChild(out);
+    const logoutBtn = document.getElementById("member-logout");
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", () => {
+        clearSession();
+        if (location.pathname.endsWith("calculator.html")) {
+          location.reload();
+        }
+      });
+    }
   }
 
-  window.SteelWolvesAuth = {
-    getMember: getMember,
-    saveMember: saveMember,
-    logout: logout,
-    render: render
-  };
+  function escapeHtml(str) {
+    return String(str)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
+  }
 
-  // keep several open tabs in sync
-  window.addEventListener("storage", function (e) {
-    if (e.key === KEY) render();
-  });
-
-  render();
+  window.SteelWolvesAuth = { getSession, setSession, clearSession, renderHeader };
+  document.addEventListener("DOMContentLoaded", renderHeader);
 })();
