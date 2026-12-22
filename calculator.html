@@ -33,22 +33,18 @@
   <!-- CALCULATOR -->
   <main class="section page-main">
     <h1 class="section-title">Stat Calculator</h1>
-    <p class="intro">Ragnarok - Asgard Project member planner. Sign in with Discord to unlock.</p>
+    <p class="intro">Ragnarok - Asgard Project member planner.</p>
 
-    <!-- Gate message (shown if unauthenticated or while checking session) -->
     <section id="calc-gate" class="login-card" aria-live="polite">
       <h2 class="login-title">Members Only</h2>
-      <p id="calc-gate-msg">Checking your Discord session...</p>
-      <a id="calc-login-link" class="btn login-btn" href="login.html">Go to Member Login</a>
+      <p id="calc-gate-msg">Checking member access...</p>
+      <a class="btn login-btn" href="login.html">Go to Member Login</a>
     </section>
 
-    <!-- Calculator UI (revealed by js/calculator.js once verified) -->
     <div id="calc-app" hidden>
       <section class="calc-card">
         <div class="calc-row">
-          <label>Job
-            <select id="jobSelect"></select>
-          </label>
+          <label>Job <select id="jobSelect"></select></label>
           <label><input type="checkbox" id="isBaby"> Baby?</label>
           <label><input type="checkbox" id="isTrans"> Transcendent?</label>
           <label>Base Lv <input type="number" id="baseLv" min="1" max="99" value="1"></label>
@@ -84,27 +80,12 @@
       <section class="calc-card">
         <h2 class="calc-heading">Buffs &amp; Potions</h2>
         <div class="calc-row">
-          <label>Blessing
-            <select id="buffBless"><option value="0">Off</option><option value="1">Lv 1</option><option value="5">Lv 5</option><option value="10">Lv 10</option></select>
-          </label>
-          <label>Increase AGI
-            <select id="buffAgi"><option value="0">Off</option><option value="1">Lv 1</option><option value="5">Lv 5</option><option value="10">Lv 10</option></select>
-          </label>
-          <label>Angelus
-            <select id="buffAngelus"><option value="0">Off</option><option value="5">Lv 5</option><option value="10">Lv 10</option></select>
-          </label>
-          <label>Impositio
-            <select id="buffImpo"><option value="0">Off</option><option value="1">Lv 1</option><option value="3">Lv 3</option><option value="5">Lv 5</option></select>
-          </label>
+          <label>Blessing <select id="buffBless"><option value="0">Off</option><option value="1">Lv 1</option><option value="5">Lv 5</option><option value="10">Lv 10</option></select></label>
+          <label>Increase AGI <select id="buffAgi"><option value="0">Off</option><option value="1">Lv 1</option><option value="5">Lv 5</option><option value="10">Lv 10</option></select></label>
+          <label>Angelus <select id="buffAngelus"><option value="0">Off</option><option value="5">Lv 5</option><option value="10">Lv 10</option></select></label>
+          <label>Impositio <select id="buffImpo"><option value="0">Off</option><option value="1">Lv 1</option><option value="3">Lv 3</option><option value="5">Lv 5</option></select></label>
           <label><input type="checkbox" id="buffGloria"> Gloria (+30 LUK)</label>
-          <label>Potion
-            <select id="buffPotion">
-              <option value="0">None</option>
-              <option value="0.10">Concentration (+10%)</option>
-              <option value="0.15">Awakening (+15%)</option>
-              <option value="0.20">Berserk (+20%)</option>
-            </select>
-          </label>
+          <label>Potion <select id="buffPotion"><option value="0">None</option><option value="0.10">Concentration (+10%)</option><option value="0.15">Awakening (+15%)</option><option value="0.20">Berserk (+20%)</option></select></label>
         </div>
       </section>
 
@@ -113,13 +94,7 @@
           <h2 class="calc-heading">Base Stats</h2>
           <table class="calc-table">
             <thead>
-              <tr>
-                <th>Stat</th>
-                <th>Base</th>
-                <th>Adjust</th>
-                <th>Bonus</th>
-                <th>Pts Req</th>
-              </tr>
+              <tr><th>Stat</th><th>Base</th><th>Adjust</th><th>Bonus</th><th>Pts Req</th></tr>
             </thead>
             <tbody id="statsBody"></tbody>
           </table>
