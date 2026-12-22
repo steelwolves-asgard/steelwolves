@@ -15,3 +15,12 @@ window.STEELWOLVES = {
   // How many days a member stays logged in on one device
   SESSION_DAYS: 14
 };
+
+// Bridge settings used by the member nav and calculator files
+window.STEELWOLVES_CONFIG = {
+  guildName: "SteelWolves",
+  discordInvite: window.STEELWOLVES.INVITE_URL,
+  sessionKey: "steelwolves_member_session",
+  sessionDays: window.STEELWOLVES.SESSION_DAYS,
+  workerUrl: "" // Leave blank for GitHub Pages-only mode
+};
