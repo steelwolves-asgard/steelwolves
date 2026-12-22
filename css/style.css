@@ -1167,3 +1167,8 @@ html.lb-open {
     gap: 6px;
   }
 }
+.member-welcome {
+  color: var(--silver);
+  font-size: 13px;
+  margin-right: 10px;
+}
