@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merch Store | SteelWolves</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/merch.js" defer></script>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="" width="40" height="40">
+      <span>SteelWolves</span>
+    </a>
+    <nav>
+      <a class="navlink" href="gallery.html">Gallery</a>
+      <a class="navlink nav-pack" href="index.html#pack">The Pack</a>
+      <div id="member-slot" class="member-slot">
+        <a class="btn btn-small member-btn" href="login.html"><span class="long">Member </span>Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MERCH STORE -->
+  <main class="section page-main">
+    <h1 class="section-title">Pack Merch</h1>
+    <p class="intro">Official SteelWolves gear — exclusive to verified guild members.</p>
+
+    <!-- Gate shown to logged-out visitors -->
+    <section id="merch-gate" class="login-card" aria-live="polite">
+      <h2 class="login-title">Members Only</h2>
+      <p id="merch-gate-msg">Sign in with your SteelWolves member account to unlock the Merch Store.</p>
+      <a class="btn login-btn" href="login.html">Go to Member Login</a>
+    </section>
+
+    <!-- Store grid revealed when logged in -->
+    <section id="merch-app" class="merch-grid" hidden>
+      <article class="merch-card">
+        <div class="merch-img-wrap">
+          <img src="images/merch-shirt.png" alt="SteelWolves Graphic T-Shirt">
+        </div>
+        <div class="merch-body">
+          <span class="merch-tag">Apparel</span>
+          <h2 class="merch-title">Alpha Graphic Tee</h2>
+          <p class="merch-desc">Heavyweight black cotton tee featuring the silver wolf emblem and blood-red eyes.</p>
+          <div class="merch-footer">
+            <span class="merch-price">&#8369;650</span>
+            <a class="btn btn-small" href="https://discord.gg/NXKWdJvYhg" target="_blank" rel="noopener">Order on Discord</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="merch-card">
+        <div class="merch-img-wrap">
+          <img src="images/merch-plushie.png" alt="SteelWolves Wolf Plushie">
+        </div>
+        <div class="merch-body">
+          <span class="merch-tag">Collectible</span>
+          <h2 class="merch-title">SteelWolves Wolf Plushie</h2>
+          <p class="merch-desc">Soft dark gray and black plush wolf with stitched red eyes and a pack bandana.</p>
+          <div class="merch-footer">
+            <span class="merch-price">&#8369;550</span>
+            <a class="btn btn-small" href="https://discord.gg/NXKWdJvYhg" target="_blank" rel="noopener">Order on Discord</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="merch-card">
+        <div class="merch-img-wrap">
+          <img src="images/merch-mug.png" alt="SteelWolves Ceramic Coffee Mug">
+        </div>
+        <div class="merch-body">
+          <span class="merch-tag">Drinkware</span>
+          <h2 class="merch-title">Howling Wolf Mug</h2>
+          <p class="merch-desc">Matte black ceramic mug with blood-red interior and handle for late-night WoE runs.</p>
+          <div class="merch-footer">
+            <span class="merch-price">&#8369;350</span>
+            <a class="btn btn-small" href="https://discord.gg/NXKWdJvYhg" target="_blank" rel="noopener">Order on Discord</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="merch-card">
+        <div class="merch-img-wrap">
+          <img src="images/merch-hat.png" alt="SteelWolves Embroidered Knit Beanie">
+        </div>
+        <div class="merch-body">
+          <span class="merch-tag">Headwear</span>
+          <h2 class="merch-title">Pack Embroidered Beanie</h2>
+          <p class="merch-desc">Black cuffed knit beanie with high-detail embroidered SteelWolves crest on the front.</p>
+          <div class="merch-footer">
+            <span class="merch-price">&#8369;400</span>
+            <a class="btn btn-small" href="https://discord.gg/NXKWdJvYhg" target="_blank" rel="noopener">Order on Discord</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <p class="back-row"><a class="textlink" href="index.html">&larr; Back to home</a></p>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <img src="images/logo.png" alt="" width="48" height="48">
+    <p>&copy; 2026 SteelWolves. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
