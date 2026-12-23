@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stat Calculator | SteelWolves</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/calculator.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/calc-data.js" defer></script>
+  <script src="js/calculator.js" defer></script>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="" width="40" height="40">
+      <span>SteelWolves</span>
+    </a>
+    <nav>
+      <a class="navlink" href="gallery.html">Gallery</a>
+      <a class="navlink nav-pack" href="index.html#pack">The Pack</a>
+      <div id="member-slot" class="member-slot">
+        <a class="btn btn-small member-btn" href="login.html"><span class="long">Member </span>Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section page-main calc-page">
+    <h1 class="section-title">Stat Calculator</h1>
+    <p class="intro">Plan your wolf's build. Pick a job, set your levels and stat points, and see the result.</p>
+
+    <!-- shown to anyone who is not logged in -->
+    <section id="calc-locked" class="calc-locked">
+      <h2>Members only</h2>
+      <p>The Stat Calculator is for SteelWolves members. Log in with Discord to use it.</p>
+      <a class="btn" href="login.html">Member Login</a>
+      <noscript><p class="calc-note">This page needs JavaScript turned on.</p></noscript>
+    </section>
+
+    <!-- shown to logged-in members only -->
+    <div id="calc-app" hidden>
+
+      <!-- CHARACTER -->
+      <section class="calc-panel" aria-labelledby="h-char">
+        <h2 id="h-char">Character</h2>
+        <div class="calc-form">
+          <label class="fld">Job
+            <select id="job"></select>
+          </label>
+          <label class="fld">Base Level
+            <input id="baselv" type="number" inputmode="numeric" min="1" max="100" value="1">
+          </label>
+          <label class="fld">Job Level
+            <input id="joblv" type="number" inputmode="numeric" min="1" max="10" value="1">
+          </label>
+          <label class="fld">Weapon Type
+            <select id="weapon"></select>
+          </label>
+          <label class="fld">Max ASPD
+            <select id="maxaspd"></select>
+          </label>
+          <label class="fld fld-check" id="ranker-wrap">
+            <input id="ranker" type="checkbox"> TK Ranker?
+          </label>
+        </div>
+
+        <dl class="calc-facts">
+          <div><dt>Weight</dt><dd id="o-weight">-</dd></div>
+          <div><dt>HP</dt><dd id="o-hp">-</dd></div>
+          <div><dt>SP</dt><dd id="o-sp">-</dd></div>
+          <div class="wide"><dt>Natural HP Regen</dt><dd id="o-hpregen">-</dd></div>
+          <div class="wide"><dt>Natural SP Regen</dt><dd id="o-spregen">-</dd></div>
+        </dl>
+      </section>
+
+      <!-- BUFFS -->
+      <section class="calc-panel" aria-labelledby="h-buffs">
+        <h2 id="h-buffs">Buffs</h2>
+        <div class="calc-form">
+          <label class="fld">Blessing
+            <select id="b-blessing"></select>
+          </label>
+          <label class="fld">Increase AGI
+            <select id="b-agi"></select>
+          </label>
+          <label class="fld">Angelus
+            <select id="b-angelus"></select>
+          </label>
+          <label class="fld">Impositio Manus
+            <select id="b-impo"></select>
+          </label>
+          <label class="fld">Wind Walk
+            <select id="b-wind"></select>
+          </label>
+          <label class="fld">Speed Potion
+            <select id="b-potion">
+              <option value="0">- None -</option>
+              <option value="100">Concentration Potion</option>
+              <option value="150">Awakening Potion</option>
+              <option value="200">Berserk Potion</option>
+            </select>
+          </label>
+          <label class="fld fld-check">
+            <input id="b-gloria" type="checkbox"> Gloria?
+          </label>
+        </div>
+      </section>
+
+      <!-- STATS + STATUS INFORMATION -->
+      <section class="calc-panel" aria-labelledby="h-stats">
+        <h2 id="h-stats">Stats</h2>
+
+        <table class="stat-table">
+          <thead>
+            <tr><th>Stat</th><th>Points</th><th>Job Bonus</th><th>Gear +</th><th>Total</th><th>Pts Req</th></tr>
+          </thead>
+          <tbody>
+            <tr data-stat="str"><th scope="row">Str</th><td><input id="s-str" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Str points"></td><td class="num" id="j-str">0</td><td><input id="g-str" type="number" inputmode="numeric" min="-99" max="99" value="0" aria-label="Str from gear"></td><td class="num total" id="t-str">1</td><td class="num" id="p-str">0</td></tr>
+            <tr data-stat="agi"><th scope="row">Agi</th><td><input id="s-agi" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Agi points"></td><td class="num" id="j-agi">0</td><td><input id="g-agi" type="number" inputmode="numeric" min="-99" max="99" value="0" aria-label="Agi from gear"></td><td class="num total" id="t-agi">1</td><td class="num" id="p-agi">0</td></tr>
+            <tr data-stat="vit"><th scope="row">Vit</th><td><input id="s-vit" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Vit points"></td><td class="num" id="j-vit">0</td><td><input id="g-vit" type="number" inputmode="numeric" min="-99" max="99" value="0" aria-label="Vit from gear"></td><td class="num total" id="t-vit">1</td><td class="num" id="p-vit">0</td></tr>
+            <tr data-stat="int"><th scope="row">Int</th><td><input id="s-int" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Int points"></td><td class="num" id="j-int">0</td><td><input id="g-int" type="number" inputmode="numeric" min="-99" max="99" value="0" aria-label="Int from gear"></td><td class="num total" id="t-int">1</td><td class="num" id="p-int">0</td></tr>
+            <tr data-stat="dex"><th scope="row">Dex</th><td><input id="s-dex" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Dex points"></td><td class="num" id="j-dex">0</td><td><input id="g-dex" type="number" inputmode="numeric" min="-99" max="99" value="0" aria-label="Dex from gear"></td><td class="num total" id="t-dex">1</td><td class="num" id="p-dex">0</td></tr>
+            <tr data-stat="luk"><th scope="row">Luk</th><td><input id="s-luk" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Luk points"></td><td class="num" id="j-luk">0</td><td><input id="g-luk" type="number" inputmode="numeric" min="-99" max="99" value="0" aria-label="Luk from gear"></td><td class="num total" id="t-luk">1</td><td class="num" id="p-luk">0</td></tr>
+          </tbody>
+        </table>
+
+        <p class="points-left" id="points-line">Status Points left: <strong id="o-points">48</strong> <span id="points-of" class="muted"></span></p>
+
+        <h3>Other gear bonuses <span class="muted">(optional)</span></h3>
+        <div class="calc-form">
+          <label class="fld">Bonus Atk
+            <input id="x-atk" type="number" inputmode="numeric" min="0" max="9999" value="0">
+          </label>
+          <label class="fld">Hard Def
+            <input id="x-def" type="number" inputmode="numeric" min="0" max="9999" value="0">
+          </label>
+          <label class="fld">Hard Mdef
+            <input id="x-mdef" type="number" inputmode="numeric" min="0" max="9999" value="0">
+          </label>
+        </div>
+      </section>
+
+      <section class="calc-panel" aria-labelledby="h-info">
+        <h2 id="h-info">Status Information</h2>
+        <dl class="calc-info">
+          <div><dt>Atk</dt><dd id="o-atk">-</dd></div>
+          <div><dt>Matk</dt><dd id="o-matk">-</dd></div>
+          <div><dt>Def</dt><dd id="o-def">-</dd></div>
+          <div><dt>Mdef</dt><dd id="o-mdef">-</dd></div>
+          <div><dt>Hit</dt><dd id="o-hit">-</dd></div>
+          <div><dt>Flee</dt><dd id="o-flee">-</dd></div>
+          <div><dt>Critical</dt><dd id="o-crit">-</dd></div>
+          <div><dt>Aspd</dt><dd id="o-aspd">-</dd></div>
+        </dl>
+
+        <h3>Status Change Resistances</h3>
+        <ul class="resist" id="resist-list"></ul>
+      </section>
+
+      <p class="calc-actions"><button type="button" class="btn btn-small calc-reset" id="reset">Reset</button></p>
+      <p class="calc-note">Numbers use the classic Ragnarok formulas, without cards, refines or skills. If something does not match your character in game, tell the guild leader so the calculator can be adjusted.</p>
+    </div>
+
+    <p class="back-row"><a class="textlink" href="index.html">&larr; Back to home</a></p>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <img src="images/logo.png" alt="" width="48" height="48">
+    <p>&copy; 2026 SteelWolves. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
