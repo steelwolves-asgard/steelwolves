@@ -1249,3 +1249,31 @@ html.lb-open {
   font-size: 20px;
   color: var(--white);
 }
+
+.merch-notice {
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red-bright);
+  color: var(--silver);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.merch-notice strong {
+  font-family: var(--heading-font);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red-bright);
+}
+
+.merch-disabled-btn,
+.merch-disabled-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
