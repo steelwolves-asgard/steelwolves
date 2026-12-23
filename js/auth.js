@@ -1,7 +1,7 @@
 /* ===== SteelWolves member greeting =====
    Runs on every page. If a member is logged in, the "Member Login" button
    in the top bar is replaced with "Welcome, {name}" and a Log out link,
-   and a "Stat Calculator" link (members only) appears next to Gallery. */
+   and member-only "Merch" and "Stat Calculator" links appear next to The Pack. */
 
 (function () {
   "use strict";
@@ -45,10 +45,10 @@
     render();
   }
 
-  // the members-only link to the stat calculator
+  // the members-only links to Merch and the Stat Calculator
   var narrow = window.matchMedia ? window.matchMedia("(max-width: 600px)") : null;
 
-  // the link needs a little styling (calculator.css); load it once, only for members
+  // the links need a little styling (calculator.css); load it once, only for members
   function loadCalcStyles() {
     if (document.querySelector('link[href$="css/calculator.css"]')) return;
     var css = document.createElement("link");
@@ -57,23 +57,39 @@
     document.head.appendChild(css);
   }
 
-  function renderCalcLink(slot, member) {
+  function renderMemberNav(slot, member) {
     var nav = slot.parentNode;
-    var link = nav.querySelector(".nav-calc");
+    var merchLink = nav.querySelector("a.nav-merch");
+    var calcLink = nav.querySelector("a.nav-calc");
+
     if (!member) {
-      if (link) nav.removeChild(link);
+      if (merchLink) nav.removeChild(merchLink);
+      if (calcLink) nav.removeChild(calcLink);
       return;
     }
+
     loadCalcStyles();
-    if (!link) {
-      link = document.createElement("a");
-      link.className = "navlink nav-calc";
-      link.href = "calculator.html";
-      nav.insertBefore(link, slot);
+
+    if (!merchLink) {
+      merchLink = document.createElement("a");
+      merchLink.className = "navlink nav-merch";
+      merchLink.href = "merch.html";
+      merchLink.textContent = "Merch";
+      nav.insertBefore(merchLink, slot);
     }
-    link.textContent = narrow && narrow.matches ? "Stats" : "Stat Calculator";
+    if (/merch\.html$/.test(location.pathname)) {
+      merchLink.setAttribute("aria-current", "page");
+    }
+
+    if (!calcLink) {
+      calcLink = document.createElement("a");
+      calcLink.className = "navlink nav-calc";
+      calcLink.href = "calculator.html";
+      nav.insertBefore(calcLink, slot);
+    }
+    calcLink.textContent = narrow && narrow.matches ? "Stats" : "Stat Calculator";
     if (/calculator\.html$/.test(location.pathname)) {
-      link.setAttribute("aria-current", "page");
+      calcLink.setAttribute("aria-current", "page");
     }
   }
 
@@ -85,8 +101,8 @@
     // lets the stylesheet give the top bar a second row on phones when logged in
     document.documentElement.classList.toggle("is-member", !!member);
 
-    renderCalcLink(slot, member);
-    // tell the page (the calculator listens for this) that the login state is known
+    renderMemberNav(slot, member);
+    // tell the page (calculator.js / merch.js listen for this) that the login state is known
     document.dispatchEvent(new CustomEvent("sw-auth-change"));
 
     if (!member) {
